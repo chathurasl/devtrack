@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Discover | Search Results</title>
+  <link rel="stylesheet" href="mock_styles.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    .page-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+    
+    .sidebar-filters {
+      position: sticky;
+      top: 100px;
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding-right: var(--spacing-sm);
+    }
+    
+    .filter-group {
+      margin-bottom: var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .filter-group:last-child {
+      border-bottom: none;
+    }
+    
+    .filter-title {
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+    }
+    
+    .checkbox-item input {
+      accent-color: var(--color-primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    
+    .checkbox-item:hover {
+      color: var(--color-text-primary);
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .sort-select {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-primary);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-sm);
+      outline: none;
+      font-family: inherit;
+    }
+
+    @media (max-width: 768px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-filters {
+        display: none; /* In reality, would be a drawer */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar glass-surface">
+    <div class="container flex items-center justify-between">
+      <a href="mock_home.html" class="nav-brand">
+        <i class="ph-fill ph-planet text-primary"></i>
+        <span>SOC<span class="text-gradient">Discover</span></span>
+      </a>
+      
+      <div class="search-bar">
+        <i class="ph ph-magnifying-glass search-icon"></i>
+        <input type="text" class="search-input" value="Smartwatch" placeholder="Search products, brands, or shops...">
+      </div>
+      
+      <div class="flex items-center gap-sm">
+        <button class="btn-icon"><i class="ph ph-heart"></i></button>
+        <button class="btn-icon"><i class="ph ph-bell"></i></button>
+        <button class="btn-icon"><i class="ph ph-user"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <div class="page-layout">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar-filters">
+        <div class="filter-group">
+          <h4 class="filter-title">Category <i class="ph ph-caret-down"></i></h4>
+          <label class="checkbox-item">
+            <input type="checkbox" checked> Electronics (142)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox"> Accessories (56)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox"> Fitness (23)
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">Price Range <i class="ph ph-caret-down"></i></h4>
+          <!-- Basic representation -->
+          <label class="checkbox-item">
+            <input type="checkbox"> Under Rs. 50,000
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" checked> Rs. 50,000 - Rs. 150,000
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox"> Over Rs. 150,000
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">Partner Shop <i class="ph ph-caret-down"></i></h4>
+          <label class="checkbox-item">
+            <input type="checkbox"> ElectroHub
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox"> TechGadgets
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox"> SmartLife LK
+          </label>
+        </div>
+      </aside>
+
+      <!-- Results Area -->
+      <section>
+        <div class="results-header">
+          <div>
+            <h2>Search Results for "Smartwatch"</h2>
+            <p class="text-secondary">Showing 1-12 of 142 results</p>
+          </div>
+          <select class="sort-select">
+            <option>Relevance</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest Arrivals</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-md">
+          <!-- Using same structure as Home page for grid items -->
+          <div class="product-card">
+            <div class="product-image-wrap">
+              <a href="mock_product.html">
+                <img src="assets/watch.png" alt="Smart Watch" class="product-image">
+              </a>
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Apple</span>
+              <a href="mock_product.html" class="product-title">Apple Watch Series 9</a>
+              <span class="badge badge-shop" style="align-self: flex-start; margin-bottom: 0.5rem; font-size:0.65rem;">TechGadgets</span>
+              <div class="product-price-row">
+                <span class="price-current">Rs. 145,000</span>
+              </div>
+              <a href="mock_product.html" class="btn btn-outline product-buy-cta">View Details</a>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image-wrap">
+              <div class="product-badges">
+                <span class="badge badge-discount">-10%</span>
+              </div>
+              <a href="mock_product.html">
+                <img src="assets/watch.png" alt="Smart Watch" class="product-image" style="filter: hue-rotate(90deg);">
+              </a>
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Samsung</span>
+              <a href="mock_product.html" class="product-title">Galaxy Watch 6</a>
+              <span class="badge badge-shop" style="align-self: flex-start; margin-bottom: 0.5rem; font-size:0.65rem;">ElectroHub</span>
+              <div class="product-price-row">
+                <span class="price-current">Rs. 95,000</span>
+                <span class="price-old">Rs. 105,000</span>
+              </div>
+              <a href="mock_product.html" class="btn btn-primary product-buy-cta">View Details</a>
+            </div>
+          </div>
+          
+          <!-- ... Add a few more instances for grid padding -->
+           <div class="product-card">
+            <div class="product-image-wrap">
+              <a href="mock_product.html">
+                <img src="assets/watch.png" alt="Smart Watch" class="product-image" style="filter: saturate(0) contrast(1.2);">
+              </a>
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Garmin</span>
+              <a href="mock_product.html" class="product-title">Venu 3</a>
+              <span class="badge badge-shop" style="align-self: flex-start; margin-bottom: 0.5rem; font-size:0.65rem;">FitnessGear</span>
+              <div class="product-price-row">
+                <span class="price-current">Rs. 140,000</span>
+              </div>
+              <a href="mock_product.html" class="btn btn-outline product-buy-cta">View Details</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>

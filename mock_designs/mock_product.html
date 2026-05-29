@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Discover | Apple Watch Ultra 2</title>
+  <link rel="stylesheet" href="mock_styles.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    .pdp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-2xl);
+      margin-top: var(--spacing-xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+    
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #111;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--spacing-md);
+      border: 1px solid var(--color-border);
+    }
+    
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-sm);
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 1/1;
+      background: #111;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition-fast);
+    }
+    
+    .gallery-thumb.active {
+      border-color: var(--color-primary);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdp-brand {
+      color: var(--color-primary);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .pdp-title {
+      font-size: 2.5rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .pdp-price-box {
+      background: var(--color-bg-surface);
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .pdp-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .pdp-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pdp-shop-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding-top: var(--spacing-md);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .shop-logo {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .btn-buy-now {
+      width: 100%;
+      padding: var(--spacing-md);
+      font-size: 1.1rem;
+      margin-bottom: var(--spacing-md);
+      background: linear-gradient(135deg, var(--color-primary), #a259ff);
+      color: #fff;
+      border: none;
+      box-shadow: 0 10px 20px -5px rgba(162, 89, 255, 0.4);
+    }
+    
+    .btn-buy-now:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px rgba(162, 89, 255, 0.6);
+    }
+
+    .redirect-notice {
+      text-align: center;
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+
+    .trust-badges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-xl);
+    }
+    
+    .trust-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--spacing-sm);
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+    }
+    
+    .trust-badge i {
+      font-size: 1.5rem;
+      color: var(--color-primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: var(--spacing-lg);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--spacing-lg);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .tab {
+      padding: var(--spacing-sm) 0;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    
+    .tab.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid var(--color-border);
+    }
+    .spec-table td {
+      padding: var(--spacing-md);
+    }
+    .spec-table td:first-child {
+      color: var(--color-text-secondary);
+      width: 30%;
+    }
+
+    @media (max-width: 768px) {
+      .pdp-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar glass-surface">
+    <div class="container flex items-center justify-between">
+      <a href="mock_home.html" class="nav-brand">
+        <i class="ph-fill ph-planet text-primary"></i>
+        <span>SOC<span class="text-gradient">Discover</span></span>
+      </a>
+      <div class="flex items-center gap-sm">
+        <button class="btn-icon"><i class="ph ph-heart"></i></button>
+        <button class="btn-icon"><i class="ph ph-bell"></i></button>
+        <button class="btn-icon"><i class="ph ph-user"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <div class="pdp-layout">
+      <!-- Gallery -->
+      <div>
+        <div class="gallery-main">
+          <img src="assets/watch.png" alt="Apple Watch Ultra 2">
+        </div>
+        <div class="gallery-thumbs">
+          <div class="gallery-thumb active"><img src="assets/watch.png" alt="Thumb 1"></div>
+          <div class="gallery-thumb"><img src="assets/watch.png" alt="Thumb 2" style="filter: brightness(0.8);"></div>
+          <div class="gallery-thumb"><img src="assets/watch.png" alt="Thumb 3" style="filter: brightness(1.2);"></div>
+          <div class="gallery-thumb"><img src="assets/watch.png" alt="Thumb 4" style="filter: contrast(1.2);"></div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div>
+        <div class="pdp-brand">Apple</div>
+        <h1 class="pdp-title">Apple Watch Ultra 2</h1>
+        
+        <div class="pdp-price-box">
+          <div class="pdp-price-row">
+            <span class="pdp-price">Rs. 290,000</span>
+          </div>
+          
+          <div class="pdp-shop-info">
+            <div class="shop-logo">T</div>
+            <div>
+              <p style="font-weight: 600; margin-bottom: 0.2rem;">TechGadgets LK</p>
+              <p style="font-size: 0.85rem; color: var(--color-text-secondary);">Verified Partner Shop <i class="ph-fill ph-seal-check text-primary"></i></p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-buy-now">
+          Buy Now on TechGadgets <i class="ph ph-arrow-up-right"></i>
+        </button>
+        <p class="redirect-notice"><i class="ph ph-info"></i> You will be redirected to the partner shop to complete your purchase securely.</p>
+
+        <div class="flex gap-md" style="margin-top: var(--spacing-lg);">
+          <button class="btn btn-outline" style="flex: 1;"><i class="ph ph-heart"></i> Save to Wishlist</button>
+          <button class="btn btn-outline" style="flex: 1;"><i class="ph ph-scales"></i> Compare</button>
+        </div>
+
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <i class="ph ph-shield-check"></i>
+            <span>Verified Shop</span>
+          </div>
+          <div class="trust-badge">
+            <i class="ph ph-clock-counter-clockwise"></i>
+            <span>Price Tracking</span>
+          </div>
+          <div class="trust-badge">
+            <i class="ph ph-share-network"></i>
+            <span>Official Warranty</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active">Specifications</div>
+          <div class="tab">Shop Policies</div>
+        </div>
+
+        <table class="spec-table">
+          <tr>
+            <td>Display</td>
+            <td>Always-On Retina LTPO OLED display</td>
+          </tr>
+          <tr>
+            <td>Case Size</td>
+            <td>49mm</td>
+          </tr>
+          <tr>
+            <td>Water Resistance</td>
+            <td>100m (WR100)</td>
+          </tr>
+          <tr>
+            <td>Battery Life</td>
+            <td>Up to 36 hours (72 hours in Low Power Mode)</td>
+          </tr>
+        </table>
+
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>
