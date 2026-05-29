@@ -19,7 +19,11 @@ const CATEGORY_POINTS = {
   "Poor Communication": 2,
   "Poor Teamwork": 2,
   "Unresolved QA Feedback": 4,
-  "Not Taking Responsibility": 5
+  "Not Taking Responsibility": 5,
+  "Uncover Scenarios": 5,
+  "TC documentation issues": 4,
+  "Issue misidentification": 2,
+  "Invalid issue reporting": 2
 };
 
 const getEvaluationPeriod = (dateStr) => {
@@ -81,7 +85,7 @@ function App() {
   const [selectedPeriod, setSelectedPeriod] = useState(EVALUATION_PERIODS[0]);
   const [viewMode, setViewMode] = useState('dashboard');
   const [stats, setStats] = useState(null);
-  
+
   const [currentHash, setCurrentHash] = useState(window.location.hash);
 
   const [devStats, setDevStats] = useState(null);
@@ -133,6 +137,9 @@ function App() {
       fetchDevelopers();
       fetchAdmins();
       fetchStats();
+      if (adminUser?.is_super_admin) {
+        fetchPasswordResetRequests();
+      }
     }
   }, [isAdminAuthenticated]);
 
@@ -437,7 +444,7 @@ function App() {
       setEditingMistake(mistake);
       setMistakeType(mistake.issue_type || 'Bad Code Quality');
       setMistakeDesc(mistake.description);
-      
+
       let initDeduct = mistake.deduction;
       if (mistake.issue_type === 'Innovation / Bonus') {
         initDeduct = Math.abs(mistake.deduction);
@@ -812,7 +819,7 @@ function App() {
         )}
 
         <ul className="developer-list">
-          <li 
+          <li
             className={viewMode === 'dashboard' ? 'active' : ''}
             onClick={() => setViewMode('dashboard')}
             style={{ marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '16px' }}
@@ -837,7 +844,7 @@ function App() {
           + Add Developer
         </button>
 
-        {adminUser?.is_super_admin && (
+        {!!adminUser?.is_super_admin && (
           <button
             className={`btn ${viewMode === 'password-resets' ? '' : 'glass'}`}
             onClick={() => { setViewMode('password-resets'); fetchPasswordResetRequests(); }}
@@ -874,7 +881,7 @@ function App() {
 
       {/* Main Content */}
       <div className="main-content">
-        {viewMode === 'password-resets' && adminUser?.is_super_admin ? (
+        {viewMode === 'password-resets' && !!adminUser?.is_super_admin ? (
           <div className="dashboard-view">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px' }}>
               <div>
@@ -970,7 +977,7 @@ function App() {
                 </select>
               </div>
             </div>
-            
+
             {stats ? (
               <>
                 <div className="dashboard-grid">
@@ -1094,12 +1101,12 @@ function App() {
                 </div>
                 <div className="score-display glass">
                   <div className={`score ${getScoreClass(
-                    selectedPeriod === 'All Time' 
-                      ? selectedDev.score 
+                    selectedPeriod === 'All Time'
+                      ? selectedDev.score
                       : 100 - (selectedPeriod === 'All Time' ? mistakes : mistakes.filter(m => getEvaluationPeriod(m.date) === selectedPeriod)).reduce((sum, m) => sum + m.deduction, 0)
                   )}`}>
-                    {selectedPeriod === 'All Time' 
-                      ? selectedDev.score 
+                    {selectedPeriod === 'All Time'
+                      ? selectedDev.score
                       : 100 - (selectedPeriod === 'All Time' ? mistakes : mistakes.filter(m => getEvaluationPeriod(m.date) === selectedPeriod)).reduce((sum, m) => sum + m.deduction, 0)}
                   </div>
                   <div className="label">Score</div>
@@ -1220,8 +1227,8 @@ function App() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '150px', overflowY: 'auto', background: 'rgba(0,0,0,0.2)', padding: '10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)' }}>
                   {admins.map(admin => (
                     <label key={admin.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', margin: 0, fontSize: '0.9rem' }}>
-                      <input 
-                        type="checkbox" 
+                      <input
+                        type="checkbox"
                         checked={selectedAdminIds.includes(admin.id)}
                         onChange={(e) => {
                           if (e.target.checked) {
@@ -1269,7 +1276,9 @@ function App() {
                   }
                 }}>
                   {Object.keys(CATEGORY_POINTS).map(cat => (
-                    <option key={cat} value={cat}>{cat} (-{CATEGORY_POINTS[cat]})</option>
+                    <option key={cat} value={cat}>
+                      {cat} ({CATEGORY_POINTS[cat] < 0 ? `+${Math.abs(CATEGORY_POINTS[cat])}` : `-${CATEGORY_POINTS[cat]}`})
+                    </option>
                   ))}
                   <option value="Innovation / Bonus">Innovation / Bonus</option>
                   <option value="Other">Other</option>

@@ -7,7 +7,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
     console.error('Error opening database', err.message);
   } else {
     console.log('Connected to the SQLite database.');
-    
+
     db.serialize(() => {
       // 1. Create Admins Table
       db.run(`CREATE TABLE IF NOT EXISTS admins (
@@ -48,20 +48,20 @@ const db = new sqlite3.Database(dbPath, (err) => {
       )`);
 
       // Alter table to add type if missing (legacy support)
-      db.run("ALTER TABLE developers ADD COLUMN type TEXT DEFAULT 'Frontend'", (err) => {});
-      
+      db.run("ALTER TABLE developers ADD COLUMN type TEXT DEFAULT 'Frontend'", (err) => { });
+
       // Alter table to add admin_id if missing (legacy support)
-      db.run("ALTER TABLE developers ADD COLUMN admin_id INTEGER", (err) => {});
+      db.run("ALTER TABLE developers ADD COLUMN admin_id INTEGER", (err) => { });
 
       // Alter table to add email if missing
       db.run("ALTER TABLE developers ADD COLUMN email TEXT", (err) => {
         if (!err) {
-          db.run("UPDATE developers SET email = REPLACE(LOWER(name), ' ', '.') || '@ebeyonds.com', password = '12345' WHERE email IS NULL", (err) => {});
+          db.run("UPDATE developers SET email = REPLACE(LOWER(name), ' ', '.') || '@ebeyonds.com', password = '12345' WHERE email IS NULL", (err) => { });
         }
       });
 
       // Alter table to add password if missing
-      db.run("ALTER TABLE developers ADD COLUMN password TEXT DEFAULT '12345'", (err) => {});
+      db.run("ALTER TABLE developers ADD COLUMN password TEXT DEFAULT '12345'", (err) => { });
 
       // 4. Assign existing orphaned developers to Chathura
       db.get("SELECT id FROM admins WHERE email = 'chathura.perera@ebeyonds.com'", (err, row) => {
@@ -82,10 +82,10 @@ const db = new sqlite3.Database(dbPath, (err) => {
       )`);
 
       // Alter mistakes table to add issue_type if missing (legacy support)
-      db.run("ALTER TABLE mistakes ADD COLUMN issue_type TEXT DEFAULT 'General'", (err) => {});
-      
+      db.run("ALTER TABLE mistakes ADD COLUMN issue_type TEXT DEFAULT 'General'", (err) => { });
+
       // Alter mistakes table to add admin_id if missing (legacy support)
-      db.run("ALTER TABLE mistakes ADD COLUMN admin_id INTEGER", (err) => {});
+      db.run("ALTER TABLE mistakes ADD COLUMN admin_id INTEGER", (err) => { });
 
       // 6. Create Developer Admins Table (Many-to-Many)
       db.run(`CREATE TABLE IF NOT EXISTS developer_admins (
@@ -104,6 +104,43 @@ const db = new sqlite3.Database(dbPath, (err) => {
         status TEXT DEFAULT 'pending',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )`);
+
+      // 8. Create Categories Table
+      db.run(`CREATE TABLE IF NOT EXISTS categories (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT UNIQUE NOT NULL,
+        deduction INTEGER NOT NULL
+      )`, (err) => {
+        if (!err) {
+          db.get("SELECT COUNT(*) as count FROM categories", (err, row) => {
+            if (!err && row && row.count === 0) {
+              const defaultCategories = [
+                ["Bad Code Quality", 2],
+                ["Careless Mistake", 2],
+                ["Repeated Same Mistake", 4],
+                ["Minor Production Issue", 2],
+                ["Critical Production Issue", 5],
+                ["Master Branch Conflict", 3],
+                ["Master Merge Without Approval", 2],
+                ["Release Delay", 5],
+                ["Security Vulnerability", 3],
+                ["Poor Documentation", 2],
+                ["Poor Communication", 2],
+                ["Poor Teamwork", 2],
+                ["Unresolved QA Feedback", 4],
+                ["Not Taking Responsibility", 5],
+                ["Uncover Scenarios", 5],
+                ["TC documentation issues", 4],
+                ["Issue misidentification", 2],
+                ["Invalid issue reporting", 2]
+              ];
+              const stmt = db.prepare("INSERT INTO categories (name, deduction) VALUES (?, ?)");
+              defaultCategories.forEach(cat => stmt.run(cat[0], cat[1]));
+              stmt.finalize();
+            }
+          });
+        }
+      });
 
     });
   }

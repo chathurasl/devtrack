@@ -39,14 +39,27 @@ Admins can manage their roster of developers with ease.
 
 The core tracking engine allows admins to log both positive and negative evaluations that impact a developer's dynamic score.
 
-- **Pre-defined Categories:** Quickly log issues under standardized categories:
-  - Code Quality/Mistake
-  - Missed Deadline
-  - Communication
-  - Client Feedback
-  - Release Delay
-  - Master Branch Conflict
-  - Other
+- **Pre-defined Categories:** Quickly log issues under standardized categories with pre-set point impacts:
+  - Bad Code Quality (-2)
+  - Careless Mistake (-2)
+  - Repeated Same Mistake (-4)
+  - Minor Production Issue (-2)
+  - Critical Production Issue (-5)
+  - Master Branch Conflict (-3)
+  - Master Merge Without Approval (-2)
+  - Release Delay (-5)
+  - Security Vulnerability (-3)
+  - Poor Documentation (-2)
+  - Poor Communication (-2)
+  - Poor Teamwork (-2)
+  - Unresolved QA Feedback (-4)
+  - Not Taking Responsibility (-5)
+  - Uncover Scenarios (-5)
+  - TC documentation issues (-4)
+  - Issue misidentification (-2)
+  - Invalid issue reporting (-2)
+  - Innovation / Bonus (Custom Positive Points)
+  - Other (Custom Negative Points)
 - **Custom Deductions:** Assign a specific point deduction (e.g., -5, -10) for each logged issue based on severity.
 - **Reporter Tracking:** The system securely records *who* logged the issue (the Admin's email/name) to maintain an audit trail.
 - **Edit/Delete Logs:** Admins can retroactively edit descriptions or point deductions, and the developer's score will automatically recalculate.
